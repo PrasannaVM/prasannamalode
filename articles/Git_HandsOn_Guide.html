@@ -1616,12 +1616,57 @@ jobs:
 
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-// Progress bar
-const bar = document.getElementById('progressBar');
-const backTop = document.getElementById('backTop');
-window.addEventListener('scroll', () => {
-  const main = document.querySelector('.main');
-  const scrollTop = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
-  bar.style
+<script>
+(function () {
+  // Progress bar + back-to-top button
+  const bar = document.getElementById('progressBar');
+  const backTop = document.getElementById('backTop');
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+    bar.style.transform = 'scaleX(' + pct + ')';
+    backTop.classList.toggle('show', scrollTop > 400);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Reveal sections as they scroll into view
+  const sections = document.querySelectorAll('.section');
+  if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); reveal.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
+    sections.forEach(s => reveal.observe(s));
+  } else {
+    sections.forEach(s => s.classList.add('visible'));
+  }
+
+  // Jumping to a section via the sidebar or a #sNN link must show it at once
+  function showTarget(id) {
+    const el = id && document.getElementById(id);
+    if (el) el.classList.add('visible');
+  }
+  showTarget(location.hash.slice(1));
+  window.addEventListener('hashchange', () => showTarget(location.hash.slice(1)));
+  document.querySelectorAll('.nav-item[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => showTarget(a.getAttribute('href').slice(1)));
+  });
+
+  // Highlight the sidebar entry for the section being read
+  const navItems = document.querySelectorAll('.nav-item[href^="#"]');
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        navItems.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.section[id]').forEach(s => spy.observe(s));
+  }
+})();
+</script>
+</body>
+</html>
