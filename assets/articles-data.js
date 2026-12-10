@@ -312,6 +312,17 @@ window.ARTICLES = [
   "file": "articles/cicd-jenkins-azure-docker.html"
  },
  {
+  "id": "linux-hands-on-guide",
+  "kind": "guide",
+  "title": "Linux Commands & Shell Scripting for DevOps — Hands-On Training Guide",
+  "tag": "DevOps",
+  "date": "2026-12-10",
+  "display_date": "Dec 2026",
+  "read": "Training guide",
+  "summary": "Basic to advanced Linux commands and Bash scripting, step by step: files, permissions, processes, grep/sed/awk, networking, systemd, cron and production-grade scripts, with 8 guided labs.",
+  "file": "articles/Linux_HandsOn_Guide.html"
+ },
+ {
   "id": "git-hands-on-guide",
   "kind": "guide",
   "title": "Git Fundamentals for DevOps Engineers — Hands-On Training Guide",

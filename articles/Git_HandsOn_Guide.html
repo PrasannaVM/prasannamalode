@@ -863,7 +863,7 @@
         <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-label">bash</div><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
         <pre><span class="comment"># Set your identity (required — used in every commit)</span>
 <span class="cmd">$ git config --global user.name  <span class="string">"Your Full Name"</span></span>
-<span class="cmd">$ git config --global user.email <span class="string">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6d1402182d08150c001d0108430e0200">[email&#160;protected]</a>"</span></span>
+<span class="cmd">$ git config --global user.email <span class="string">"you@example.com"</span></span>
 
 <span class="comment"># Set default branch name (modern standard)</span>
 <span class="cmd">$ git config --global init.defaultBranch main</span>
@@ -891,7 +891,7 @@
       <div class="code-block">
         <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-label">bash</div><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
         <pre><span class="comment"># Generate an SSH key pair</span>
-<span class="cmd">$ ssh-keygen <span class="flag">-t</span> ed25519 <span class="flag">-C</span> <span class="string">"<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="057c6a7045607d64687569602b666a68">[email&#160;protected]</a>"</span></span>
+<span class="cmd">$ ssh-keygen <span class="flag">-t</span> ed25519 <span class="flag">-C</span> <span class="string">"you@example.com"</span></span>
 
 <span class="comment"># Start the SSH agent and add your key</span>
 <span class="cmd">$ eval <span class="string">"$(ssh-agent -s)"</span></span>
@@ -901,7 +901,7 @@
 <span class="cmd">$ cat ~/.ssh/id_ed25519.pub</span>
 
 <span class="comment"># Test the connection</span>
-<span class="cmd">$ ssh -T <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="88efe1fcc8efe1fce0fdeaa6ebe7e5">[email&#160;protected]</a></span>
+<span class="cmd">$ ssh -T git@github.com</span>
 <span class="comment"># Expected: Hi username! You've successfully authenticated...</span></pre>
       </div>
     </div>
@@ -933,13 +933,13 @@
 <span class="cmd">$ git clone https://github.com/username/repo-name.git</span>
 
 <span class="comment"># Clone via SSH (recommended — no password prompts)</span>
-<span class="cmd">$ git clone <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="d9beb0ad99beb0adb1acbbf7bab6b4">[email&#160;protected]</a>:username/repo-name.git</span>
+<span class="cmd">$ git clone git@github.com:username/repo-name.git</span>
 
 <span class="comment"># Clone into a specific folder name</span>
-<span class="cmd">$ git clone <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="77101e0337101e031f02155914181a">[email&#160;protected]</a>:username/repo-name.git my-folder</span>
+<span class="cmd">$ git clone git@github.com:username/repo-name.git my-folder</span>
 
 <span class="comment"># Shallow clone (only latest snapshot — faster for large repos)</span>
-<span class="cmd">$ git clone <span class="flag">--depth=1</span> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="492e203d092e203d213c2b672a2624">[email&#160;protected]</a>:username/repo-name.git</span></pre>
+<span class="cmd">$ git clone <span class="flag">--depth=1</span> git@github.com:username/repo-name.git</span></pre>
       </div>
 
       <h2>Status, Staging & Committing</h2>
@@ -1132,8 +1132,8 @@ Thumbs.db
         <div class="code-header"><div class="code-dots"><span></span><span></span><span></span></div><div class="code-label">bash</div><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
         <pre><span class="comment"># Remote management</span>
 <span class="cmd">$ git remote -v</span>                               <span class="comment"># list remotes</span>
-<span class="cmd">$ git remote add origin <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="9afdf3eedafdf3eef2eff8b4f9f5f7">[email&#160;protected]</a>:u/r.git</span> <span class="comment"># add remote</span>
-<span class="cmd">$ git remote set-url origin <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6b0c021f2b0c021f031e0945080406">[email&#160;protected]</a>:u/r.git</span> <span class="comment"># change URL</span>
+<span class="cmd">$ git remote add origin git@github.com:u/r.git</span> <span class="comment"># add remote</span>
+<span class="cmd">$ git remote set-url origin git@github.com:u/r.git</span> <span class="comment"># change URL</span>
 
 <span class="comment"># Pushing</span>
 <span class="cmd">$ git push -u origin main</span>      <span class="comment"># first push — sets tracking</span>
@@ -1475,7 +1475,7 @@ jobs:
 <span class="cmd">$ git log --oneline</span>
 
 <span class="comment"># 6. Link to GitHub and push</span>
-<span class="cmd">$ git remote add origin <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="61060815210608150914034f020e0c">[email&#160;protected]</a>:YOUR_USERNAME/git-lab.git</span>
+<span class="cmd">$ git remote add origin git@github.com:YOUR_USERNAME/git-lab.git</span>
 <span class="cmd">$ git push -u origin main</span></pre>
           </div>
         </div>
@@ -1617,6 +1617,27 @@ jobs:
 <button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 
 <script>
+// Copy a code block to the clipboard. Terminal blocks copy only the commands
+// (without the "$ " prompt or any sample output); file blocks copy everything.
+function copyCode(btn) {
+  const pre = btn.closest('.code-block').querySelector('pre');
+  const cmds = pre.querySelectorAll('.cmd');
+  const text = cmds.length
+    ? Array.from(cmds, c => c.textContent.replace(/^(\$|PS>) /, '')).join('\n')
+    : pre.innerText;
+  const done = () => {
+    btn.textContent = 'copied!'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1500);
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done);
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); done();
+  }
+}
+
 (function () {
   // Progress bar + back-to-top button
   const bar = document.getElementById('progressBar');
